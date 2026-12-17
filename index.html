@@ -3,325 +3,348 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>INDIANA</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
-header{padding:20px;text-align:center;font-size:27px;font-weight:bold;letter-spacing:4px;background:#151329;color:#bd9cff}
-main{max-width:650px;margin:auto;padding:18px}
-.card{background:#17162a;padding:20px;border-radius:18px;margin:14px 0}
-input{width:100%;padding:14px;margin:7px 0;border:1px solid #393451;border-radius:10px;background:#0d0c19;color:white}
-button{border:0;padding:12px 17px;border-radius:10px;background:#9564ed;color:white;font-weight:bold;cursor:pointer;margin:5px}
-button.secondary{background:#302b49}
-.hidden{display:none}
-.person{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #333}
-#messages{height:330px;overflow-y:auto;background:#0d0c19;padding:12px;border-radius:12px}
-.bubble{padding:11px 14px;margin:9px 0;border-radius:14px;max-width:80%;overflow-wrap:anywhere}
+header{height:62px;padding:16px 18px;background:#151329;
+display:flex;justify-content:space-between;align-items:center;
+border-bottom:1px solid #302a45;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:bold;letter-spacing:3px;color:#c69aff}
+button{border:0;border-radius:10px;padding:11px 15px;
+background:#9564ed;color:white;font-weight:bold;cursor:pointer}
+input{width:100%;padding:13px;margin:8px 0;background:#17162a;
+border:1px solid #393451;border-radius:10px;color:white}
+main{max-width:650px;margin:auto;padding:14px 12px 90px}
+.page{display:none}.page.active{display:block}
+.card{background:#17162a;padding:15px;border-radius:16px;margin-bottom:14px}
+.small{font-size:12px;color:#aaa}
+.stories{display:flex;gap:17px;overflow-x:auto;padding:10px 0 16px}
+.story{min-width:65px;text-align:center;font-size:12px;color:#ccc}
+.ring{width:57px;height:57px;border-radius:50%;padding:3px;
+background:linear-gradient(45deg,#ffb347,#d34bdb,#7650ef);margin:auto auto 6px}
+.avatar{height:100%;width:100%;border-radius:50%;background:#302846;
+border:2px solid #17162a;display:grid;place-items:center;font-size:22px}
+.post{background:#17162a;border-radius:15px;margin:14px 0;overflow:hidden}
+.posthead{padding:13px;display:flex;align-items:center;gap:10px}
+.postphoto{height:260px;background:linear-gradient(135deg,#282047,#151329);
+display:grid;place-items:center;color:#bda1ed;font-size:18px}
+.postactions{padding:12px;display:flex;gap:18px;font-size:22px}
+.postcaption{padding:0 13px 14px;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#151329;
+border-top:1px solid #393451;display:flex;justify-content:space-around;
+padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:transparent;color:#aaa;padding:5px 9px;font-size:22px}
+nav button.selected{color:#c69aff}
+.person{display:flex;justify-content:space-between;align-items:center;
+padding:13px 2px;border-bottom:1px solid #393451}
+#messages{height:340px;overflow-y:auto;background:#0d0c19;
+padding:12px;border-radius:12px}
+.bubble{padding:11px 14px;margin:9px 0;border-radius:14px;
+max-width:80%;overflow-wrap:anywhere}
 .mine{background:#7650c9;margin-left:auto}
 .theirs{background:#302d43;margin-right:auto}
-.small{color:#aaa;font-size:13px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-<header>INDIANA</header>
+
+<header>
+<div class="logo">INDIANA</div>
+<div>
+<button onclick="showPage('inboxPage')" title="Messages">✉</button>
+</div>
+</header>
+
 <main>
 
-<section id="authPage" class="card">
-<h2>Welcome to Indiana</h2>
-<p class="small">Create your account or sign in.</p>
-<input id="username" placeholder="Username (for signup)">
+<section id="authPage" class="page active">
+<div class="card">
+<h2>Welcome to INDIANA</h2>
+<p class="small">Connect with your world.</p>
+<input id="username" placeholder="Username (signup)">
 <input id="email" type="email" placeholder="Email">
 <input id="password" type="password" placeholder="Password">
 <button id="signupBtn">Create account</button>
-<button id="loginBtn" class="secondary">Login</button>
+<button id="loginBtn">Login</button>
 <p id="authMessage" class="small"></p>
-</section>
-
-<section id="homePage" class="hidden">
-<div class="card">
-<h2>Discover people</h2>
-<p class="small" id="welcome"></p>
-<button id="refreshBtn" class="secondary">Refresh</button>
-<button id="logoutBtn" class="secondary">Logout</button>
-<div id="people"></div>
-</div>
-<div class="card">
-<h2>Your chats</h2>
-<div id="chatList" class="small">Your conversations will appear here.</div>
 </div>
 </section>
 
-<section id="chatPage" class="hidden">
+<section id="homePage" class="page">
 <div class="card">
-<button id="backBtn" class="secondary">← Back</button>
-<h2 id="chatName">Chat</h2>
+<div class="stories">
+<div class="story"><div class="ring"><div class="avatar">＋</div></div>Your story</div>
+<div class="story"><div class="ring"><div class="avatar">👤</div></div>Stories</div>
+<div class="story"><div class="ring"><div class="avatar">👤</div></div>Friends</div>
+<div class="story"><div class="ring"><div class="avatar">👤</div></div>People</div>
+</div>
+</div>
+<div class="post">
+<div class="posthead">
+<div class="avatar" style="width:38px;height:38px">👤</div>
+<div><b id="homeUsername">Your feed</b><div class="small">INDIANA</div></div>
+</div>
+<div class="postphoto">Your feed is ready ✨</div>
+<div class="postactions"><span>♡</span><span>♧</span><span>➤</span></div>
+<div class="postcaption">Welcome to INDIANA! Your social world starts here.</div>
+</div>
+<p class="small">Posts and real stories will be added in the next development stage.</p>
+</section>
+
+<section id="searchPage" class="page">
+<div class="card">
+<h2>Search people</h2>
+<input id="searchInput" placeholder="Find users..." oninput="filterPeople()">
+<div id="people">Loading people...</div>
+</div>
+</section>
+
+<section id="inboxPage" class="page">
+<div class="card">
+<h2>Messages</h2>
+<div id="chatList">Loading chats...</div>
+</div>
+</section>
+
+<section id="chatPage" class="page">
+<div class="card">
+<button onclick="showPage('inboxPage')">← Back</button>
+<h3 id="chatName">Chat</h3>
 <div id="messages"></div>
 <input id="messageInput" placeholder="Write a message...">
 <button id="sendBtn">Send</button>
-<p class="small" id="chatStatus"></p>
+<p id="chatStatus" class="small"></p>
+</div>
+</section>
+
+<section id="profilePage" class="page">
+<div class="card">
+<div style="font-size:55px;text-align:center">👤</div>
+<h2 id="profileUsername" style="text-align:center">Your profile</h2>
+<p class="small" style="text-align:center" id="profileEmail"></p>
+<hr style="border-color:#393451">
+<p>Welcome to your INDIANA profile.</p>
+<button id="logoutBtn">Log out</button>
 </div>
 </section>
 
 </main>
 
+<nav id="bottomNav" class="hidden">
+<button class="selected" onclick="showPage('homePage',this)">⌂</button>
+<button onclick="showPage('searchPage',this)">⌕</button>
+<button onclick="showPage('homePage',this)">＋</button>
+<button onclick="showPage('inboxPage',this)">✉</button>
+<button onclick="showPage('profilePage',this)">◉</button>
+</nav>
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, onAuthStateChanged, signOut
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
- getFirestore, doc, setDoc, getDoc, collection,
- addDoc, query, where, onSnapshot, orderBy, serverTimestamp
+ getFirestore,doc,setDoc,getDoc,collection,
+ addDoc,query,where,onSnapshot,orderBy,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const firebaseConfig = {
- apiKey: "AIzaSyBwU_ZEKlbUOdgq4Fjt6hl84s_b67kMzxc",
- authDomain: "indiana-74a07.firebaseapp.com",
- projectId: "indiana-74a07",
- storageBucket: "indiana-74a07.firebasestorage.app",
- messagingSenderId: "52518612629",
- appId: "1:52518612629:web:efd62a6e59b35d69dc359c"
+const firebaseConfig={
+ apiKey:"AIzaSyBwU_ZEKlbUOdgq4Fjt6hl84s_b67kMzxc",
+ authDomain:"indiana-74a07.firebaseapp.com",
+ projectId:"indiana-74a07",
+ storageBucket:"indiana-74a07.firebasestorage.app",
+ messagingSenderId:"52518612629",
+ appId:"1:52518612629:web:efd62a6e59b35d69dc359c"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
-let currentUser = null;
-let currentChat = null;
-let stopMessages = null;
-let stopChats = null;
-let userCache = {};
+let currentUser=null;
+let currentChat=null;
+let stopMessages=null;
+let stopChats=null;
+let stopPeople=null;
+let userCache={};
+let peopleData=[];
 
-function showPage(page){
- ["authPage","homePage","chatPage"].forEach(id=>{
-  $(id).classList.add("hidden");
- });
- $(page).classList.remove("hidden");
-}
+window.showPage=(id,button)=>{
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("selected"));
+ if(button)button.classList.add("selected");
+ if(id==="inboxPage")loadChats();
+ if(id==="searchPage")loadPeople();
+};
 
-function notice(message){
- $("authMessage").textContent = message;
-}
+function notice(msg){$("authMessage").textContent=msg;}
 
-$("signupBtn").onclick = async ()=>{
+$("signupBtn").onclick=async()=>{
  try{
-  const username = $("username").value.trim();
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if(!username || !email || password.length < 6){
-   notice("Enter a username, email and password (at least 6 characters).");
+  const username=$("username").value.trim();
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!username||!email||password.length<6){
+   notice("Enter username, email and password (minimum 6 characters).");
    return;
   }
-
-  const result = await createUserWithEmailAndPassword(auth,email,password);
+  const result=await createUserWithEmailAndPassword(auth,email,password);
   await setDoc(doc(db,"users",result.user.uid),{
-   username,
-   email,
-   createdAt:serverTimestamp()
+   username,email,createdAt:serverTimestamp()
   });
- }catch(error){notice(error.message)}
+ }catch(e){notice(e.message);}
 };
 
-$("loginBtn").onclick = async ()=>{
+$("loginBtn").onclick=async()=>{
  try{
-  await signInWithEmailAndPassword(
-   auth,
-   $("email").value.trim(),
-   $("password").value
-  );
- }catch(error){notice(error.message)}
+  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ }catch(e){notice(e.message);}
 };
 
 onAuthStateChanged(auth,async user=>{
- currentUser = user;
-
+ currentUser=user;
  if(user){
+  $("bottomNav").classList.remove("hidden");
+  const snap=await getDoc(doc(db,"users",user.uid));
+  const name=snap.exists()?snap.data().username:"User";
+  $("homeUsername").textContent=name;
+  $("profileUsername").textContent=name;
+  $("profileEmail").textContent=user.email||"";
   showPage("homePage");
-  const snap = await getDoc(doc(db,"users",user.uid));
-  $("welcome").textContent = "Welcome, "+(snap.exists()?snap.data().username:"User");
   loadPeople();
   loadChats();
  }else{
-  if(stopChats)stopChats();
+  $("bottomNav").classList.add("hidden");
   if(stopMessages)stopMessages();
+  if(stopChats)stopChats();
+  if(stopPeople)stopPeople();
   showPage("authPage");
  }
 });
 
-async function loadPeople(){
- try{
-  const snapshot = await new Promise((resolve,reject)=>{
-   const stop = onSnapshot(collection(db,"users"),s=>{
-    stop();
-    resolve(s);
-   },reject);
-  });
+function renderPeople(){
+ const box=$("people");
+ box.innerHTML="";
+ const term=$("searchInput").value.toLowerCase().trim();
+ const filtered=peopleData.filter(p=>
+  p.username.toLowerCase().includes(term)
+ );
+ filtered.forEach(person=>{
+  const row=document.createElement("div");
+  row.className="person";
+  const name=document.createElement("span");
+  name.textContent="👤  "+person.username;
+  const btn=document.createElement("button");
+  btn.textContent="MESSAGE";
+  btn.onclick=()=>openChat(person.id);
+  row.append(name,btn);
+  box.append(row);
+ });
+ if(!box.children.length)box.textContent="No people found.";
+}
 
-  const box = $("people");
-  box.innerHTML = "";
-  userCache = {};
+window.filterPeople=renderPeople;
 
+function loadPeople(){
+ if(stopPeople)stopPeople();
+ stopPeople=onSnapshot(collection(db,"users"),snapshot=>{
+  peopleData=[];
+  userCache={};
   snapshot.forEach(item=>{
-   if(item.id === currentUser.uid)return;
-
-   const person = item.data();
-   userCache[item.id] = person;
-
-   const row = document.createElement("div");
-   row.className = "person";
-
-   const name = document.createElement("span");
-   name.textContent = person.username || "User";
-
-   const button = document.createElement("button");
-   button.textContent = "MESSAGE";
-   button.onclick = ()=>openChat(item.id);
-
-   row.append(name,button);
-   box.append(row);
+   if(item.id===currentUser.uid)return;
+   const person={id:item.id,username:item.data().username||"User"};
+   peopleData.push(person);
+   userCache[item.id]=person;
   });
-
-  if(!box.children.length){
-   box.textContent = "No other users yet.";
-  }
- }catch(error){
-  $("people").textContent = error.message;
- }
+  renderPeople();
+ },error=>{$("people").textContent=error.message;});
 }
 
 async function openChat(otherId){
  try{
-  const members = [currentUser.uid,otherId].sort();
-  const chatId = members.join("_");
-  const ref = doc(db,"chats",chatId);
+  const members=[currentUser.uid,otherId].sort();
+  const chatId=members.join("_");
+  await setDoc(doc(db,"chats",chatId),{members},{merge:true});
+  currentChat=chatId;
 
-  // Create or update the chat without reading a missing document first.
-  await setDoc(ref,{members},{merge:true});
+  let person=userCache[otherId];
+  if(!person){
+   const snap=await getDoc(doc(db,"users",otherId));
+   person=snap.exists()?snap.data():{username:"User"};
+  }
 
-  currentChat = chatId;
-
-  const person = userCache[otherId] || {};
-  $("chatName").textContent = person.username || "Chat";
-  $("chatStatus").textContent = "";
-  $("messages").innerHTML = "Loading messages...";
+  $("chatName").textContent=person.username||"Chat";
+  $("chatStatus").textContent="";
+  $("messages").innerHTML="Loading messages...";
 
   if(stopMessages)stopMessages();
-
-  const q = query(
-   collection(db,"chats",chatId,"messages"),
-   orderBy("createdAt","asc")
-  );
-
-  stopMessages = onSnapshot(q,snapshot=>{
-   const box = $("messages");
-   box.innerHTML = "";
-
+  const q=query(collection(db,"chats",chatId,"messages"),orderBy("createdAt","asc"));
+  stopMessages=onSnapshot(q,snapshot=>{
+   const box=$("messages");
+   box.innerHTML="";
    snapshot.forEach(item=>{
-    const message = item.data();
-    const bubble = document.createElement("div");
-
-    bubble.className = "bubble "+
-     (message.senderId===currentUser.uid?"mine":"theirs");
-
-    bubble.textContent = message.text || "";
+    const m=item.data();
+    const bubble=document.createElement("div");
+    bubble.className="bubble "+(m.senderId===currentUser.uid?"mine":"theirs");
+    bubble.textContent=m.text||"";
     box.append(bubble);
    });
-
-   box.scrollTop = box.scrollHeight;
-  },error=>{
-   $("chatStatus").textContent = error.message;
-  });
+   box.scrollTop=box.scrollHeight;
+  },error=>$("chatStatus").textContent=error.message);
 
   showPage("chatPage");
- }catch(error){
-  $("chatStatus").textContent = error.message;
- }
+ }catch(e){$("chatStatus").textContent=e.message;}
 }
 
-async function sendMessage(){
- const text = $("messageInput").value.trim();
-
- if(!text || !currentChat)return;
-
- $("sendBtn").disabled = true;
-
- try{
-  await addDoc(collection(db,"chats",currentChat,"messages"),{
-   text,
-   senderId:currentUser.uid,
-   createdAt:serverTimestamp()
-  });
-
-  $("messageInput").value = "";
- }catch(error){
-  $("chatStatus").textContent = error.message;
- }finally{
-  $("sendBtn").disabled = false;
- }
-}
-
-$("sendBtn").onclick = sendMessage;
+$("sendBtn").onclick=sendMessage;
 $("messageInput").addEventListener("keydown",e=>{
  if(e.key==="Enter")sendMessage();
 });
 
-$("backBtn").onclick = ()=>{
- if(stopMessages)stopMessages();
- stopMessages = null;
- currentChat = null;
- showPage("homePage");
-};
+async function sendMessage(){
+ const text=$("messageInput").value.trim();
+ if(!text||!currentChat)return;
+ $("sendBtn").disabled=true;
+ try{
+  await addDoc(collection(db,"chats",currentChat,"messages"),{
+   text,senderId:currentUser.uid,createdAt:serverTimestamp()
+  });
+  $("messageInput").value="";
+ }catch(e){$("chatStatus").textContent=e.message;}
+ finally{$("sendBtn").disabled=false;}
+}
 
 function loadChats(){
  if(stopChats)stopChats();
-
- const q = query(
-  collection(db,"chats"),
-  where("members","array-contains",currentUser.uid)
- );
-
- stopChats = onSnapshot(q,async snapshot=>{
-  const box = $("chatList");
-  box.innerHTML = "";
-
+ const q=query(collection(db,"chats"),where("members","array-contains",currentUser.uid));
+ stopChats=onSnapshot(q,async snapshot=>{
+  const box=$("chatList");
+  box.innerHTML="";
   for(const item of snapshot.docs){
-   const data = item.data();
-   const otherId = data.members.find(id=>id!==currentUser.uid);
+   const otherId=item.data().members.find(id=>id!==currentUser.uid);
    if(!otherId)continue;
-
-   let person = userCache[otherId];
-
+   let person=userCache[otherId];
    if(!person){
-    const userSnap = await getDoc(doc(db,"users",otherId));
-    person = userSnap.exists()?userSnap.data():{username:"User"};
-    userCache[otherId] = person;
+    const snap=await getDoc(doc(db,"users",otherId));
+    person=snap.exists()?snap.data():{username:"User"};
+    userCache[otherId]=person;
    }
-
-   const button = document.createElement("button");
-   button.className = "secondary";
-   button.textContent = person.username || "User";
-   button.onclick = ()=>openChat(otherId);
-   box.append(button);
+   const btn=document.createElement("button");
+   btn.style.margin="6px";
+   btn.textContent="👤 "+(person.username||"User");
+   btn.onclick=()=>openChat(otherId);
+   box.append(btn);
   }
-
-  if(!box.children.length){
-   box.textContent = "No chats yet. Find someone above!";
-  }
- },error=>{
-  box.textContent = error.message;
- });
+  if(!box.children.length)box.textContent="No conversations yet. Find people using Search.";
+ },error=>box.textContent=error.message);
 }
 
-$("refreshBtn").onclick = loadPeople;
-
-$("logoutBtn").onclick = async ()=>{
- await signOut(auth);
-};
+$("logoutBtn").onclick=()=>signOut(auth);
 </script>
 </body>
 </html>
