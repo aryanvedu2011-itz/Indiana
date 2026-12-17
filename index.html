@@ -3,62 +3,56 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INDIANA</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
-header{height:62px;padding:16px 18px;background:#151329;
-display:flex;justify-content:space-between;align-items:center;
-border-bottom:1px solid #302a45;position:sticky;top:0;z-index:5}
+header{height:62px;padding:14px 18px;background:#151329;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302a45;position:sticky;top:0;z-index:5}
 .logo{font-size:25px;font-weight:bold;letter-spacing:3px;color:#c69aff}
-button{border:0;border-radius:10px;padding:11px 15px;
-background:#9564ed;color:white;font-weight:bold;cursor:pointer}
-input{width:100%;padding:13px;margin:8px 0;background:#17162a;
-border:1px solid #393451;border-radius:10px;color:white}
+button{border:0;border-radius:10px;padding:11px 15px;background:#9564ed;color:white;font-weight:bold;cursor:pointer}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#17162a;border:1px solid #393451;border-radius:10px;color:white}
+textarea{resize:vertical;min-height:70px}
 main{max-width:650px;margin:auto;padding:14px 12px 90px}
 .page{display:none}.page.active{display:block}
 .card{background:#17162a;padding:15px;border-radius:16px;margin-bottom:14px}
 .small{font-size:12px;color:#aaa}
 .stories{display:flex;gap:17px;overflow-x:auto;padding:10px 0 16px}
 .story{min-width:65px;text-align:center;font-size:12px;color:#ccc}
-.ring{width:57px;height:57px;border-radius:50%;padding:3px;
-background:linear-gradient(45deg,#ffb347,#d34bdb,#7650ef);margin:auto auto 6px}
-.avatar{height:100%;width:100%;border-radius:50%;background:#302846;
-border:2px solid #17162a;display:grid;place-items:center;font-size:22px}
+.ring{width:57px;height:57px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ffb347,#d34bdb,#7650ef);margin:auto auto 6px}
+.avatar{height:100%;width:100%;border-radius:50%;background:#302846;border:2px solid #17162a;display:grid;place-items:center;font-size:22px;overflow:hidden}
+.avatar img,.profile-pic{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .post{background:#17162a;border-radius:15px;margin:14px 0;overflow:hidden}
 .posthead{padding:13px;display:flex;align-items:center;gap:10px}
-.postphoto{height:260px;background:linear-gradient(135deg,#282047,#151329);
-display:grid;place-items:center;color:#bda1ed;font-size:18px}
+.postphoto{height:230px;background:linear-gradient(135deg,#282047,#151329);display:grid;place-items:center;color:#bda1ed}
 .postactions{padding:12px;display:flex;gap:18px;font-size:22px}
 .postcaption{padding:0 13px 14px;font-size:14px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#151329;
-border-top:1px solid #393451;display:flex;justify-content:space-around;
-padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:10}
+nav{position:fixed;bottom:0;left:0;right:0;background:#151329;border-top:1px solid #393451;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:10}
 nav button{background:transparent;color:#aaa;padding:5px 9px;font-size:22px}
 nav button.selected{color:#c69aff}
-.person{display:flex;justify-content:space-between;align-items:center;
-padding:13px 2px;border-bottom:1px solid #393451}
-#messages{height:340px;overflow-y:auto;background:#0d0c19;
-padding:12px;border-radius:12px}
-.bubble{padding:11px 14px;margin:9px 0;border-radius:14px;
-max-width:80%;overflow-wrap:anywhere}
+.person{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #393451;gap:10px}
+.person-info{display:flex;align-items:center;gap:10px;min-width:0}
+.mini-avatar{width:40px;height:40px;border-radius:50%;background:#393052;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
+.mini-avatar img{width:100%;height:100%;object-fit:cover}
+#messages{height:340px;overflow-y:auto;background:#0d0c19;padding:12px;border-radius:12px}
+.bubble{padding:11px 14px;margin:9px 0;border-radius:14px;max-width:80%;overflow-wrap:anywhere}
 .mine{background:#7650c9;margin-left:auto}
 .theirs{background:#302d43;margin-right:auto}
 .hidden{display:none!important}
+.profile-top{text-align:center;padding:20px 5px}
+.big-avatar{height:110px;width:110px;border-radius:50%;margin:auto auto 12px;background:#393052;overflow:hidden;border:3px solid #a66bff;display:grid;place-items:center;font-size:40px}
+.big-avatar img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;gap:8px;align-items:center}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">INDIANA</div>
-<div>
-<button onclick="showPage('inboxPage')" title="Messages">✉</button>
-</div>
+<button onclick="showPage('inboxPage')">✉</button>
 </header>
 
 <main>
-
 <section id="authPage" class="page active">
 <div class="card">
 <h2>Welcome to INDIANA</h2>
@@ -83,14 +77,14 @@ max-width:80%;overflow-wrap:anywhere}
 </div>
 <div class="post">
 <div class="posthead">
-<div class="avatar" style="width:38px;height:38px">👤</div>
+<div class="mini-avatar" id="homeAvatar">👤</div>
 <div><b id="homeUsername">Your feed</b><div class="small">INDIANA</div></div>
 </div>
-<div class="postphoto">Your feed is ready ✨</div>
-<div class="postactions"><span>♡</span><span>♧</span><span>➤</span></div>
+<div class="postphoto">Welcome to your social world ✨</div>
+<div class="postactions">♡　♧　➤</div>
 <div class="postcaption">Welcome to INDIANA! Your social world starts here.</div>
 </div>
-<p class="small">Posts and real stories will be added in the next development stage.</p>
+<p class="small">Real posts and stories are planned for a future update.</p>
 </section>
 
 <section id="searchPage" class="page">
@@ -102,16 +96,16 @@ max-width:80%;overflow-wrap:anywhere}
 </section>
 
 <section id="inboxPage" class="page">
-<div class="card">
-<h2>Messages</h2>
-<div id="chatList">Loading chats...</div>
-</div>
+<div class="card"><h2>Messages</h2><div id="chatList">Loading chats...</div></div>
 </section>
 
 <section id="chatPage" class="page">
 <div class="card">
 <button onclick="showPage('inboxPage')">← Back</button>
+<div class="row" style="margin:12px 0">
+<div class="mini-avatar" id="chatAvatar">👤</div>
 <h3 id="chatName">Chat</h3>
+</div>
 <div id="messages"></div>
 <input id="messageInput" placeholder="Write a message...">
 <button id="sendBtn">Send</button>
@@ -121,15 +115,25 @@ max-width:80%;overflow-wrap:anywhere}
 
 <section id="profilePage" class="page">
 <div class="card">
-<div style="font-size:55px;text-align:center">👤</div>
-<h2 id="profileUsername" style="text-align:center">Your profile</h2>
-<p class="small" style="text-align:center" id="profileEmail"></p>
+<div class="profile-top">
+<div class="big-avatar" id="profileAvatar">👤</div>
+<h2 id="profileUsername">Your profile</h2>
+<p id="profileBio" class="small">No bio yet.</p>
+<p id="profileEmail" class="small"></p>
+</div>
 <hr style="border-color:#393451">
-<p>Welcome to your INDIANA profile.</p>
-<button id="logoutBtn">Log out</button>
+<h3>Edit profile</h3>
+<label class="small">Profile picture</label>
+<input type="file" id="photoInput" accept="image/*">
+<label class="small">Username</label>
+<input id="editUsername" placeholder="Your username">
+<label class="small">Bio</label>
+<textarea id="editBio" maxlength="150" placeholder="Write something about yourself..."></textarea>
+<button id="saveProfileBtn">Save profile</button>
+<p id="profileStatus" class="small"></p>
+<button id="logoutBtn" style="background:#473047">Log out</button>
 </div>
 </section>
-
 </main>
 
 <nav id="bottomNav" class="hidden">
@@ -165,13 +169,9 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 
-let currentUser=null;
-let currentChat=null;
-let stopMessages=null;
-let stopChats=null;
-let stopPeople=null;
-let userCache={};
-let peopleData=[];
+let currentUser=null,currentChat=null;
+let stopMessages=null,stopChats=null,stopPeople=null;
+let userCache={},peopleData=[],myProfile={};
 
 window.showPage=(id,button)=>{
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -180,6 +180,7 @@ window.showPage=(id,button)=>{
  if(button)button.classList.add("selected");
  if(id==="inboxPage")loadChats();
  if(id==="searchPage")loadPeople();
+ if(id==="profilePage")renderProfile();
 };
 
 function notice(msg){$("authMessage").textContent=msg;}
@@ -190,12 +191,11 @@ $("signupBtn").onclick=async()=>{
   const email=$("email").value.trim();
   const password=$("password").value;
   if(!username||!email||password.length<6){
-   notice("Enter username, email and password (minimum 6 characters).");
-   return;
+   notice("Enter username, email and password (minimum 6 characters).");return;
   }
   const result=await createUserWithEmailAndPassword(auth,email,password);
   await setDoc(doc(db,"users",result.user.uid),{
-   username,email,createdAt:serverTimestamp()
+   username,email,bio:"",photo:"",createdAt:serverTimestamp()
   });
  }catch(e){notice(e.message);}
 };
@@ -210,14 +210,20 @@ onAuthStateChanged(auth,async user=>{
  currentUser=user;
  if(user){
   $("bottomNav").classList.remove("hidden");
-  const snap=await getDoc(doc(db,"users",user.uid));
-  const name=snap.exists()?snap.data().username:"User";
-  $("homeUsername").textContent=name;
-  $("profileUsername").textContent=name;
-  $("profileEmail").textContent=user.email||"";
-  showPage("homePage");
-  loadPeople();
-  loadChats();
+  try{
+   const snap=await getDoc(doc(db,"users",user.uid));
+   myProfile=snap.exists()?snap.data():{username:"User",bio:"",photo:""};
+   if(!snap.exists()){
+    await setDoc(doc(db,"users",user.uid),{
+     username:"User",email:user.email||"",bio:"",photo:""
+    });
+   }
+   renderProfile();
+   $("homeUsername").textContent=myProfile.username||"User";
+   renderSmallAvatar("homeAvatar",myProfile.photo);
+   showPage("homePage");
+   loadPeople();loadChats();
+  }catch(e){notice(e.message);}
  }else{
   $("bottomNav").classList.add("hidden");
   if(stopMessages)stopMessages();
@@ -227,43 +233,62 @@ onAuthStateChanged(auth,async user=>{
  }
 });
 
-function renderPeople(){
- const box=$("people");
- box.innerHTML="";
- const term=$("searchInput").value.toLowerCase().trim();
- const filtered=peopleData.filter(p=>
-  p.username.toLowerCase().includes(term)
- );
- filtered.forEach(person=>{
-  const row=document.createElement("div");
-  row.className="person";
-  const name=document.createElement("span");
-  name.textContent="👤  "+person.username;
-  const btn=document.createElement("button");
-  btn.textContent="MESSAGE";
-  btn.onclick=()=>openChat(person.id);
-  row.append(name,btn);
-  box.append(row);
- });
- if(!box.children.length)box.textContent="No people found.";
+function renderSmallAvatar(id,photo){
+ const el=$(id);
+ el.innerHTML="";
+ if(photo){
+  const img=document.createElement("img");
+  img.src=photo;el.append(img);
+ }else el.textContent="👤";
 }
 
-window.filterPeople=renderPeople;
+function renderProfile(){
+ $("profileUsername").textContent=myProfile.username||"User";
+ $("profileBio").textContent=myProfile.bio||"No bio yet.";
+ $("profileEmail").textContent=currentUser?.email||"";
+ $("editUsername").value=myProfile.username||"";
+ $("editBio").value=myProfile.bio||"";
+ renderSmallAvatar("profileAvatar",myProfile.photo);
+ renderSmallAvatar("homeAvatar",myProfile.photo);
+}
 
 function loadPeople(){
  if(stopPeople)stopPeople();
  stopPeople=onSnapshot(collection(db,"users"),snapshot=>{
-  peopleData=[];
-  userCache={};
+  peopleData=[];userCache={};
   snapshot.forEach(item=>{
    if(item.id===currentUser.uid)return;
-   const person={id:item.id,username:item.data().username||"User"};
-   peopleData.push(person);
-   userCache[item.id]=person;
+   const person={id:item.id,...item.data()};
+   peopleData.push(person);userCache[item.id]=person;
   });
   renderPeople();
- },error=>{$("people").textContent=error.message;});
+ },e=>$("people").textContent=e.message);
 }
+
+function renderPeople(){
+ const box=$("people");box.innerHTML="";
+ const term=$("searchInput").value.toLowerCase().trim();
+ peopleData.filter(p=>(p.username||"").toLowerCase().includes(term))
+ .forEach(person=>{
+  const row=document.createElement("div");row.className="person";
+  const info=document.createElement("div");info.className="person-info";
+  const avatar=document.createElement("div");avatar.className="mini-avatar";
+  renderAvatarElement(avatar,person.photo);
+  const name=document.createElement("span");name.textContent=person.username||"User";
+  info.append(avatar,name);
+  const btn=document.createElement("button");btn.textContent="MESSAGE";
+  btn.onclick=()=>openChat(person.id);
+  row.append(info,btn);box.append(row);
+ });
+ if(!box.children.length)box.textContent="No people found.";
+}
+
+function renderAvatarElement(el,photo){
+ el.innerHTML="";
+ if(photo){const img=document.createElement("img");img.src=photo;el.append(img);}
+ else el.textContent="👤";
+}
+window.filterPeople=renderPeople;
 
 async function openChat(otherId){
  try{
@@ -271,40 +296,33 @@ async function openChat(otherId){
   const chatId=members.join("_");
   await setDoc(doc(db,"chats",chatId),{members},{merge:true});
   currentChat=chatId;
-
   let person=userCache[otherId];
   if(!person){
    const snap=await getDoc(doc(db,"users",otherId));
    person=snap.exists()?snap.data():{username:"User"};
   }
-
   $("chatName").textContent=person.username||"Chat";
+  renderSmallAvatar("chatAvatar",person.photo);
   $("chatStatus").textContent="";
   $("messages").innerHTML="Loading messages...";
-
   if(stopMessages)stopMessages();
   const q=query(collection(db,"chats",chatId,"messages"),orderBy("createdAt","asc"));
   stopMessages=onSnapshot(q,snapshot=>{
-   const box=$("messages");
-   box.innerHTML="";
+   const box=$("messages");box.innerHTML="";
    snapshot.forEach(item=>{
     const m=item.data();
     const bubble=document.createElement("div");
     bubble.className="bubble "+(m.senderId===currentUser.uid?"mine":"theirs");
-    bubble.textContent=m.text||"";
-    box.append(bubble);
+    bubble.textContent=m.text||"";box.append(bubble);
    });
    box.scrollTop=box.scrollHeight;
-  },error=>$("chatStatus").textContent=error.message);
-
+  },e=>$("chatStatus").textContent=e.message);
   showPage("chatPage");
  }catch(e){$("chatStatus").textContent=e.message;}
 }
 
 $("sendBtn").onclick=sendMessage;
-$("messageInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
-});
+$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
 
 async function sendMessage(){
  const text=$("messageInput").value.trim();
@@ -323,8 +341,7 @@ function loadChats(){
  if(stopChats)stopChats();
  const q=query(collection(db,"chats"),where("members","array-contains",currentUser.uid));
  stopChats=onSnapshot(q,async snapshot=>{
-  const box=$("chatList");
-  box.innerHTML="";
+  const box=$("chatList");box.innerHTML="";
   for(const item of snapshot.docs){
    const otherId=item.data().members.find(id=>id!==currentUser.uid);
    if(!otherId)continue;
@@ -337,12 +354,59 @@ function loadChats(){
    const btn=document.createElement("button");
    btn.style.margin="6px";
    btn.textContent="👤 "+(person.username||"User");
-   btn.onclick=()=>openChat(otherId);
-   box.append(btn);
+   btn.onclick=()=>openChat(otherId);box.append(btn);
   }
   if(!box.children.length)box.textContent="No conversations yet. Find people using Search.";
- },error=>box.textContent=error.message);
+ },e=>box.textContent=e.message);
 }
+
+// Resize the chosen picture before saving it in Firestore.
+function compressImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error("Could not read image."));
+  reader.onload=()=>{
+   const img=new Image();
+   img.onerror=()=>reject(new Error("Invalid image."));
+   img.onload=()=>{
+    const canvas=document.createElement("canvas");
+    const max=160;
+    const scale=Math.min(1,max/Math.max(img.width,img.height));
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+    const ctx=canvas.getContext("2d");
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",0.55));
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+
+$("saveProfileBtn").onclick=async()=>{
+ const btn=$("saveProfileBtn");
+ const status=$("profileStatus");
+ btn.disabled=true;status.textContent="Saving...";
+ try{
+  const username=$("editUsername").value.trim();
+  const bio=$("editBio").value.trim();
+  if(!username)throw new Error("Username cannot be empty.");
+  const updates={username,bio};
+  const file=$("photoInput").files[0];
+  if(file){
+   if(!file.type.startsWith("image/"))throw new Error("Choose an image file.");
+   updates.photo=await compressImage(file);
+   if(updates.photo.length>700000)throw new Error("Image is too large. Choose a smaller photo.");
+  }
+  await setDoc(doc(db,"users",currentUser.uid),updates,{merge:true});
+  myProfile={...myProfile,...updates};
+  $("photoInput").value="";
+  renderProfile();
+  status.textContent="Profile saved!";
+ }catch(e){status.textContent=e.message;}
+ finally{btn.disabled=false;}
+};
 
 $("logoutBtn").onclick=()=>signOut(auth);
 </script>
