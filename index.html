@@ -7,40 +7,40 @@
 <title>INDIANA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
-header{height:62px;padding:14px 18px;background:#151329;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302a45;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold;letter-spacing:3px;color:#c69aff}
+body{margin:0;background:linear-gradient(135deg,#241044,#4b247a);color:white;font-family:Arial,sans-serif}
+header{height:62px;padding:14px 18px;background:#25163d;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #65469a;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:bold;letter-spacing:3px;color:#d8b5ff}
 button{border:0;border-radius:10px;padding:11px 15px;background:#9564ed;color:white;font-weight:bold;cursor:pointer}
-input,textarea{width:100%;padding:13px;margin:8px 0;background:#17162a;border:1px solid #393451;border-radius:10px;color:white}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#24183b;border:1px solid #65469a;border-radius:10px;color:white}
 textarea{resize:vertical;min-height:70px}
 main{max-width:650px;margin:auto;padding:14px 12px 90px}
 .page{display:none}.page.active{display:block}
-.card{background:#17162a;padding:15px;border-radius:16px;margin-bottom:14px}
-.small{font-size:12px;color:#aaa}
+.card{background:#30204f;padding:15px;border:1px solid #65469a;border-radius:16px;margin-bottom:14px}
+.small{font-size:12px;color:#d0c2e5}
 .stories{display:flex;gap:17px;overflow-x:auto;padding:10px 0 16px}
-.story{min-width:65px;text-align:center;font-size:12px;color:#ccc}
+.story{min-width:65px;text-align:center;font-size:12px;color:#ddd}
 .ring{width:57px;height:57px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ffb347,#d34bdb,#7650ef);margin:auto auto 6px}
-.avatar{height:100%;width:100%;border-radius:50%;background:#302846;border:2px solid #17162a;display:grid;place-items:center;font-size:22px;overflow:hidden}
+.avatar{height:100%;width:100%;border-radius:50%;background:#493465;border:2px solid #30204f;display:grid;place-items:center;font-size:22px;overflow:hidden}
 .avatar img,.profile-pic{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.post{background:#17162a;border-radius:15px;margin:14px 0;overflow:hidden}
+.post{background:#30204f;border-radius:15px;margin:14px 0;overflow:hidden}
 .posthead{padding:13px;display:flex;align-items:center;gap:10px}
-.postphoto{height:230px;background:linear-gradient(135deg,#282047,#151329);display:grid;place-items:center;color:#bda1ed}
+.postphoto{height:230px;background:linear-gradient(135deg,#49316b,#25163d);display:grid;place-items:center;color:#d8b5ff}
 .postactions{padding:12px;display:flex;gap:18px;font-size:22px}
 .postcaption{padding:0 13px 14px;font-size:14px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#151329;border-top:1px solid #393451;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:10}
-nav button{background:transparent;color:#aaa;padding:5px 9px;font-size:22px}
-nav button.selected{color:#c69aff}
-.person{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #393451;gap:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#25163d;border-top:1px solid #65469a;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:transparent;color:#c5b5dc;padding:5px 9px;font-size:22px}
+nav button.selected{color:#d8b5ff}
+.person{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #65469a;gap:10px}
 .person-info{display:flex;align-items:center;gap:10px;min-width:0}
-.mini-avatar{width:40px;height:40px;border-radius:50%;background:#393052;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
+.mini-avatar{width:40px;height:40px;border-radius:50%;background:#493465;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
 .mini-avatar img{width:100%;height:100%;object-fit:cover}
-#messages{height:340px;overflow-y:auto;background:#0d0c19;padding:12px;border-radius:12px}
+#messages{height:340px;overflow-y:auto;background:#211632;padding:12px;border-radius:12px}
 .bubble{padding:11px 14px;margin:9px 0;border-radius:14px;max-width:80%;overflow-wrap:anywhere}
 .mine{background:#7650c9;margin-left:auto}
-.theirs{background:#302d43;margin-right:auto}
+.theirs{background:#49365f;margin-right:auto}
 .hidden{display:none!important}
 .profile-top{text-align:center;padding:20px 5px}
-.big-avatar{height:110px;width:110px;border-radius:50%;margin:auto auto 12px;background:#393052;overflow:hidden;border:3px solid #a66bff;display:grid;place-items:center;font-size:40px}
+.big-avatar{height:110px;width:110px;border-radius:50%;margin:auto auto 12px;background:#493465;overflow:hidden;border:3px solid #a66bff;display:grid;place-items:center;font-size:40px}
 .big-avatar img{width:100%;height:100%;object-fit:cover}
 .row{display:flex;gap:8px;align-items:center}
 </style>
@@ -121,7 +121,7 @@ nav button.selected{color:#c69aff}
 <p id="profileBio" class="small">No bio yet.</p>
 <p id="profileEmail" class="small"></p>
 </div>
-<hr style="border-color:#393451">
+<hr style="border-color:#65469a">
 <h3>Edit profile</h3>
 <label class="small">Profile picture</label>
 <input type="file" id="photoInput" accept="image/*">
@@ -357,7 +357,7 @@ function loadChats(){
    btn.onclick=()=>openChat(otherId);box.append(btn);
   }
   if(!box.children.length)box.textContent="No conversations yet. Find people using Search.";
- },e=>box.textContent=e.message);
+ },e=>document.getElementById("chatList").textContent=e.message);
 }
 
 // Resize the chosen picture before saving it in Firestore.
