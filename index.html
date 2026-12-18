@@ -11,7 +11,6 @@ body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
 header{height:62px;padding:14px 18px;background:#151329;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302a45;position:sticky;top:0;z-index:5}
 .logo{font-size:25px;font-weight:bold;letter-spacing:3px;color:#c69aff}
 button{border:0;border-radius:10px;padding:11px 15px;background:#9564ed;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
 input,textarea{width:100%;padding:13px;margin:8px 0;background:#17162a;border:1px solid #393451;border-radius:10px;color:white}
 textarea{resize:vertical;min-height:70px}
 main{max-width:650px;margin:auto;padding:14px 12px 90px}
@@ -165,20 +164,14 @@ const firebaseConfig={
  appId:"1:52518612629:web:efd62a6e59b35d69dc359c"
 };
 
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 
-let app,auth,db;
 let currentUser=null,currentChat=null;
 let stopMessages=null,stopChats=null,stopPeople=null;
 let userCache={},peopleData=[],myProfile={};
-
-try{
- app=initializeApp(firebaseConfig);
- auth=getAuth(app);
- db=getFirestore(app);
-}catch(e){
- $("authMessage").textContent="Firebase setup error: "+e.message;
-}
 
 window.showPage=(id,button)=>{
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -193,103 +186,60 @@ window.showPage=(id,button)=>{
 function notice(msg){$("authMessage").textContent=msg;}
 
 $("signupBtn").onclick=async()=>{
- const btn=$("signupBtn");
- btn.disabled=true;
  try{
-  if(!auth)throw new Error("Firebase did not initialize. Check your configuration.");
   const username=$("username").value.trim();
   const email=$("email").value.trim();
   const password=$("password").value;
-
   if(!username||!email||password.length<6){
-   notice("Enter username, email and password (minimum 6 characters).");
-   return;
+   notice("Enter username, email and password (minimum 6 characters).");return;
   }
-
   const result=await createUserWithEmailAndPassword(auth,email,password);
-
   await setDoc(doc(db,"users",result.user.uid),{
    username,email,bio:"",photo:"",createdAt:serverTimestamp()
   });
-
-  notice("Account created successfully!");
- }catch(e){
-  notice(e.code==="auth/api-key-not-valid"?
-   "Firebase API key rejected. Check your Firebase Web App configuration.":
-   e.message);
- }finally{
-  btn.disabled=false;
- }
+ }catch(e){notice(e.message);}
 };
 
 $("loginBtn").onclick=async()=>{
- const btn=$("loginBtn");
- btn.disabled=true;
  try{
-  if(!auth)throw new Error("Firebase did not initialize. Check your configuration.");
-  await signInWithEmailAndPassword(
-   auth,
-   $("email").value.trim(),
-   $("password").value
-  );
- }catch(e){
-  notice(e.code==="auth/api-key-not-valid"?
-   "Firebase API key rejected. Check your Firebase Web App configuration.":
-   e.message);
- }finally{
-  btn.disabled=false;
- }
+  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ }catch(e){notice(e.message);}
 };
 
-if(auth){
- onAuthStateChanged(auth,async user=>{
-  currentUser=user;
-  if(user){
-   $("bottomNav").classList.remove("hidden");
-   try{
-    const snap=await getDoc(doc(db,"users",user.uid));
-    myProfile=snap.exists()?snap.data():{
-     username:"User",bio:"",photo:""
-    };
-
-    if(!snap.exists()){
-     await setDoc(doc(db,"users",user.uid),{
-      username:"User",
-      email:user.email||"",
-      bio:"",
-      photo:""
-     });
-    }
-
-    renderProfile();
-    $("homeUsername").textContent=myProfile.username||"User";
-    renderSmallAvatar("homeAvatar",myProfile.photo);
-    showPage("homePage");
-    loadPeople();
-    loadChats();
-   }catch(e){
-    notice(e.message);
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(user){
+  $("bottomNav").classList.remove("hidden");
+  try{
+   const snap=await getDoc(doc(db,"users",user.uid));
+   myProfile=snap.exists()?snap.data():{username:"User",bio:"",photo:""};
+   if(!snap.exists()){
+    await setDoc(doc(db,"users",user.uid),{
+     username:"User",email:user.email||"",bio:"",photo:""
+    });
    }
-  }else{
-   $("bottomNav").classList.add("hidden");
-   if(stopMessages)stopMessages();
-   if(stopChats)stopChats();
-   if(stopPeople)stopPeople();
-   showPage("authPage");
-  }
- });
-}
+   renderProfile();
+   $("homeUsername").textContent=myProfile.username||"User";
+   renderSmallAvatar("homeAvatar",myProfile.photo);
+   showPage("homePage");
+   loadPeople();loadChats();
+  }catch(e){notice(e.message);}
+ }else{
+  $("bottomNav").classList.add("hidden");
+  if(stopMessages)stopMessages();
+  if(stopChats)stopChats();
+  if(stopPeople)stopPeople();
+  showPage("authPage");
+ }
+});
 
 function renderSmallAvatar(id,photo){
  const el=$(id);
  el.innerHTML="";
  if(photo){
   const img=document.createElement("img");
-  img.src=photo;
-  el.append(img);
- }else{
-  el.textContent="👤";
- }
+  img.src=photo;el.append(img);
+ }else el.textContent="👤";
 }
 
 function renderProfile(){
@@ -303,218 +253,133 @@ function renderProfile(){
 }
 
 function loadPeople(){
- if(!currentUser)return;
  if(stopPeople)stopPeople();
-
  stopPeople=onSnapshot(collection(db,"users"),snapshot=>{
-  peopleData=[];
-  userCache={};
-
+  peopleData=[];userCache={};
   snapshot.forEach(item=>{
    if(item.id===currentUser.uid)return;
    const person={id:item.id,...item.data()};
-   peopleData.push(person);
-   userCache[item.id]=person;
+   peopleData.push(person);userCache[item.id]=person;
   });
-
   renderPeople();
  },e=>$("people").textContent=e.message);
 }
 
 function renderPeople(){
- const box=$("people");
- box.innerHTML="";
+ const box=$("people");box.innerHTML="";
  const term=$("searchInput").value.toLowerCase().trim();
-
- peopleData.filter(p=>
-  (p.username||"").toLowerCase().includes(term)
- ).forEach(person=>{
-  const row=document.createElement("div");
-  row.className="person";
-
-  const info=document.createElement("div");
-  info.className="person-info";
-
-  const avatar=document.createElement("div");
-  avatar.className="mini-avatar";
+ peopleData.filter(p=>(p.username||"").toLowerCase().includes(term))
+ .forEach(person=>{
+  const row=document.createElement("div");row.className="person";
+  const info=document.createElement("div");info.className="person-info";
+  const avatar=document.createElement("div");avatar.className="mini-avatar";
   renderAvatarElement(avatar,person.photo);
-
-  const name=document.createElement("span");
-  name.textContent=person.username||"User";
-
+  const name=document.createElement("span");name.textContent=person.username||"User";
   info.append(avatar,name);
-
-  const btn=document.createElement("button");
-  btn.textContent="MESSAGE";
+  const btn=document.createElement("button");btn.textContent="MESSAGE";
   btn.onclick=()=>openChat(person.id);
-
-  row.append(info,btn);
-  box.append(row);
+  row.append(info,btn);box.append(row);
  });
-
  if(!box.children.length)box.textContent="No people found.";
 }
 
 function renderAvatarElement(el,photo){
  el.innerHTML="";
- if(photo){
-  const img=document.createElement("img");
-  img.src=photo;
-  el.append(img);
- }else{
-  el.textContent="👤";
- }
+ if(photo){const img=document.createElement("img");img.src=photo;el.append(img);}
+ else el.textContent="👤";
 }
-
 window.filterPeople=renderPeople;
 
 async function openChat(otherId){
  try{
   const members=[currentUser.uid,otherId].sort();
   const chatId=members.join("_");
-
-  await setDoc(doc(db,"chats",chatId),{
-   members
-  },{merge:true});
-
+  await setDoc(doc(db,"chats",chatId),{members},{merge:true});
   currentChat=chatId;
-
   let person=userCache[otherId];
   if(!person){
    const snap=await getDoc(doc(db,"users",otherId));
    person=snap.exists()?snap.data():{username:"User"};
   }
-
   $("chatName").textContent=person.username||"Chat";
   renderSmallAvatar("chatAvatar",person.photo);
   $("chatStatus").textContent="";
   $("messages").innerHTML="Loading messages...";
-
   if(stopMessages)stopMessages();
-
-  const q=query(
-   collection(db,"chats",chatId,"messages"),
-   orderBy("createdAt","asc")
-  );
-
+  const q=query(collection(db,"chats",chatId,"messages"),orderBy("createdAt","asc"));
   stopMessages=onSnapshot(q,snapshot=>{
-   const box=$("messages");
-   box.innerHTML="";
-
+   const box=$("messages");box.innerHTML="";
    snapshot.forEach(item=>{
     const m=item.data();
     const bubble=document.createElement("div");
-    bubble.className="bubble "+
-     (m.senderId===currentUser.uid?"mine":"theirs");
-    bubble.textContent=m.text||"";
-    box.append(bubble);
+    bubble.className="bubble "+(m.senderId===currentUser.uid?"mine":"theirs");
+    bubble.textContent=m.text||"";box.append(bubble);
    });
-
    box.scrollTop=box.scrollHeight;
   },e=>$("chatStatus").textContent=e.message);
-
   showPage("chatPage");
- }catch(e){
-  $("chatStatus").textContent=e.message;
- }
+ }catch(e){$("chatStatus").textContent=e.message;}
 }
 
 $("sendBtn").onclick=sendMessage;
-$("messageInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
-});
+$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
 
 async function sendMessage(){
  const text=$("messageInput").value.trim();
- if(!text||!currentChat||!currentUser)return;
-
+ if(!text||!currentChat)return;
  $("sendBtn").disabled=true;
  try{
-  await addDoc(
-   collection(db,"chats",currentChat,"messages"),
-   {
-    text,
-    senderId:currentUser.uid,
-    createdAt:serverTimestamp()
-   }
-  );
+  await addDoc(collection(db,"chats",currentChat,"messages"),{
+   text,senderId:currentUser.uid,createdAt:serverTimestamp()
+  });
   $("messageInput").value="";
- }catch(e){
-  $("chatStatus").textContent=e.message;
- }finally{
-  $("sendBtn").disabled=false;
- }
+ }catch(e){$("chatStatus").textContent=e.message;}
+ finally{$("sendBtn").disabled=false;}
 }
 
 function loadChats(){
- if(!currentUser)return;
  if(stopChats)stopChats();
-
- const q=query(
-  collection(db,"chats"),
-  where("members","array-contains",currentUser.uid)
- );
-
+ const q=query(collection(db,"chats"),where("members","array-contains",currentUser.uid));
  stopChats=onSnapshot(q,async snapshot=>{
-  const box=$("chatList");
-  box.innerHTML="";
-
+  const box=$("chatList");box.innerHTML="";
   for(const item of snapshot.docs){
-   const otherId=item.data().members.find(
-    id=>id!==currentUser.uid
-   );
+   const otherId=item.data().members.find(id=>id!==currentUser.uid);
    if(!otherId)continue;
-
    let person=userCache[otherId];
    if(!person){
     const snap=await getDoc(doc(db,"users",otherId));
     person=snap.exists()?snap.data():{username:"User"};
     userCache[otherId]=person;
    }
-
    const btn=document.createElement("button");
    btn.style.margin="6px";
    btn.textContent="👤 "+(person.username||"User");
-   btn.onclick=()=>openChat(otherId);
-   box.append(btn);
+   btn.onclick=()=>openChat(otherId);box.append(btn);
   }
-
-  if(!box.children.length){
-   box.textContent="No conversations yet. Find people using Search.";
-  }
- },e=>$("chatList").textContent=e.message);
+  if(!box.children.length)box.textContent="No conversations yet. Find people using Search.";
+ },e=>box.textContent=e.message);
 }
 
+// Resize the chosen picture before saving it in Firestore.
 function compressImage(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
-
   reader.onerror=()=>reject(new Error("Could not read image."));
-
   reader.onload=()=>{
    const img=new Image();
-
    img.onerror=()=>reject(new Error("Invalid image."));
-
    img.onload=()=>{
     const canvas=document.createElement("canvas");
     const max=160;
-    const scale=Math.min(
-     1,max/Math.max(img.width,img.height)
-    );
-
+    const scale=Math.min(1,max/Math.max(img.width,img.height));
     canvas.width=Math.round(img.width*scale);
     canvas.height=Math.round(img.height*scale);
-
     const ctx=canvas.getContext("2d");
     ctx.drawImage(img,0,0,canvas.width,canvas.height);
-
     resolve(canvas.toDataURL("image/jpeg",0.55));
    };
-
    img.src=reader.result;
   };
-
   reader.readAsDataURL(file);
  });
 }
@@ -522,47 +387,25 @@ function compressImage(file){
 $("saveProfileBtn").onclick=async()=>{
  const btn=$("saveProfileBtn");
  const status=$("profileStatus");
-
- btn.disabled=true;
- status.textContent="Saving...";
-
+ btn.disabled=true;status.textContent="Saving...";
  try{
   const username=$("editUsername").value.trim();
   const bio=$("editBio").value.trim();
-
   if(!username)throw new Error("Username cannot be empty.");
-
   const updates={username,bio};
   const file=$("photoInput").files[0];
-
   if(file){
-   if(!file.type.startsWith("image/")){
-    throw new Error("Choose an image file.");
-   }
-
+   if(!file.type.startsWith("image/"))throw new Error("Choose an image file.");
    updates.photo=await compressImage(file);
-
-   if(updates.photo.length>700000){
-    throw new Error("Image is too large. Choose a smaller photo.");
-   }
+   if(updates.photo.length>700000)throw new Error("Image is too large. Choose a smaller photo.");
   }
-
-  await setDoc(
-   doc(db,"users",currentUser.uid),
-   updates,
-   {merge:true}
-  );
-
+  await setDoc(doc(db,"users",currentUser.uid),updates,{merge:true});
   myProfile={...myProfile,...updates};
   $("photoInput").value="";
   renderProfile();
   status.textContent="Profile saved!";
-
- }catch(e){
-  status.textContent=e.message;
- }finally{
-  btn.disabled=false;
- }
+ }catch(e){status.textContent=e.message;}
+ finally{btn.disabled=false;}
 };
 
 $("logoutBtn").onclick=()=>signOut(auth);
