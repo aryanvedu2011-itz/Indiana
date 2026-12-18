@@ -4,99 +4,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
 <title>INDIANA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#f5f7fb;font-family:Arial,sans-serif}
-header{padding:18px;background:#172337;position:sticky;top:0;z-index:2}
-h1{margin:0;color:#70e1c1;letter-spacing:2px}
-main{max-width:700px;margin:auto;padding:16px}
-.panel{background:#1a2940;padding:15px;border-radius:14px;margin:12px 0}
-input,button{font:inherit;border:0;border-radius:9px;padding:12px;margin:4px 0}
-input{width:100%;background:#eaf0f7;color:#172337}
-button{background:#70e1c1;color:#102033;font-weight:bold;cursor:pointer}
-button.secondary{background:#34445c;color:white}
-button.danger{background:#bd4d60;color:white}
-button:disabled{opacity:.45}
-nav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;bottom:0;background:#101827;padding:10px;justify-content:center}
-nav button{flex:1;min-width:75px}
-.item{padding:12px 0;border-bottom:1px solid #34445c}
-.small{color:#aab8cb;font-size:13px}
-#status{color:#ffd37a;white-space:pre-wrap}
-#messages{height:300px;overflow:auto;background:#101827;padding:10px;border-radius:10px}
-.msg{background:#34445c;padding:9px 12px;border-radius:12px;margin:7px 0;max-width:85%;overflow-wrap:anywhere}
-.mine{background:#176b5b;margin-left:auto}
+body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
+header{height:62px;padding:14px 18px;background:#151329;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302a45;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:bold;letter-spacing:3px;color:#c69aff}
+button{border:0;border-radius:10px;padding:11px 15px;background:#9564ed;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#17162a;border:1px solid #393451;border-radius:10px;color:white}
+textarea{resize:vertical;min-height:70px}
+main{max-width:650px;margin:auto;padding:14px 12px 90px}
+.page{display:none}.page.active{display:block}
+.card{background:#17162a;padding:15px;border-radius:16px;margin-bottom:14px}
+.small{font-size:12px;color:#aaa}
+.stories{display:flex;gap:17px;overflow-x:auto;padding:10px 0 16px}
+.story{min-width:65px;text-align:center;font-size:12px;color:#ccc}
+.ring{width:57px;height:57px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ffb347,#d34bdb,#7650ef);margin:auto auto 6px}
+.avatar{height:100%;width:100%;border-radius:50%;background:#302846;border:2px solid #17162a;display:grid;place-items:center;font-size:22px;overflow:hidden}
+.avatar img,.profile-pic{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.post{background:#17162a;border-radius:15px;margin:14px 0;overflow:hidden}
+.posthead{padding:13px;display:flex;align-items:center;gap:10px}
+.postphoto{height:230px;background:linear-gradient(135deg,#282047,#151329);display:grid;place-items:center;color:#bda1ed}
+.postactions{padding:12px;display:flex;gap:18px;font-size:22px}
+.postcaption{padding:0 13px 14px;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#151329;border-top:1px solid #393451;display:flex;justify-content:space-around;padding:12px 3px calc(12px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:transparent;color:#aaa;padding:5px 9px;font-size:22px}
+nav button.selected{color:#c69aff}
+.person{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #393451;gap:10px}
+.person-info{display:flex;align-items:center;gap:10px;min-width:0}
+.mini-avatar{width:40px;height:40px;border-radius:50%;background:#393052;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
+.mini-avatar img{width:100%;height:100%;object-fit:cover}
+#messages{height:340px;overflow-y:auto;background:#0d0c19;padding:12px;border-radius:12px}
+.bubble{padding:11px 14px;margin:9px 0;border-radius:14px;max-width:80%;overflow-wrap:anywhere}
+.mine{background:#7650c9;margin-left:auto}
+.theirs{background:#302d43;margin-right:auto}
 .hidden{display:none!important}
+.profile-top{text-align:center;padding:20px 5px}
+.big-avatar{height:110px;width:110px;border-radius:50%;margin:auto auto 12px;background:#393052;overflow:hidden;border:3px solid #a66bff;display:grid;place-items:center;font-size:40px}
+.big-avatar img{width:100%;height:100%;object-fit:cover}
 .row{display:flex;gap:8px;align-items:center}
-.row input{flex:1;min-width:0}
 </style>
 </head>
 <body>
-<header><h1>INDIANA</h1><div class="small">Connect with friends</div></header>
+
+<header>
+<div class="logo">INDIANA</div>
+<button onclick="showPage('inboxPage')">✉</button>
+</header>
+
 <main>
-<div id="auth" class="panel">
-<h2>Welcome</h2>
+<section id="authPage" class="page active">
+<div class="card">
+<h2>Welcome to INDIANA</h2>
+<p class="small">Connect with your world.</p>
+<input id="username" placeholder="Username (signup)">
 <input id="email" type="email" placeholder="Email">
 <input id="password" type="password" placeholder="Password">
-<input id="username" placeholder="Username (for new account)">
-<button onclick="signup()">Create account</button>
-<button class="secondary" onclick="login()">Log in</button>
-</div>
-
-<div id="app" class="hidden">
-<div class="panel">
-<div id="myProfile"></div>
-<button class="secondary" onclick="logout()">Log out</button>
-</div>
-
-<section id="home">
-<div class="panel">
-<h2>Find people</h2>
-<input id="searchName" placeholder="Enter exact username">
-<button onclick="searchUser()">Search</button>
-<div id="searchResults"></div>
+<button id="signupBtn">Create account</button>
+<button id="loginBtn">Login</button>
+<p id="authMessage" class="small"></p>
 </div>
 </section>
 
-<section id="requests" class="hidden">
-<div class="panel"><h2>Friend requests</h2><div id="incoming"></div></div>
-<div class="panel"><h2>Sent requests</h2><div id="outgoing"></div></div>
+<section id="homePage" class="page">
+<div class="card">
+<div class="stories">
+<div class="story"><div class="ring"><div class="avatar">＋</div></div>Your story</div>
+<div class="story"><div class="ring"><div class="avatar">👤</div></div>Stories</div>
+<div class="story"><div class="ring"><div class="avatar">👤</div></div>Friends</div>
+<div class="story"><div class="ring"><div class="avatar">👤</div></div>People</div>
+</div>
+</div>
+<div class="post">
+<div class="posthead">
+<div class="mini-avatar" id="homeAvatar">👤</div>
+<div><b id="homeUsername">Your feed</b><div class="small">INDIANA</div></div>
+</div>
+<div class="postphoto">Welcome to your social world ✨</div>
+<div class="postactions">♡　♧　➤</div>
+<div class="postcaption">Welcome to INDIANA! Your social world starts here.</div>
+</div>
+<p class="small">Real posts and stories are planned for a future update.</p>
 </section>
 
-<section id="friends" class="hidden">
-<div class="panel"><h2>Your friends</h2><div id="friendList"></div></div>
-<div class="panel"><h2>Blocked accounts</h2><div id="blockedList"></div></div>
+<section id="searchPage" class="page">
+<div class="card">
+<h2>Search people</h2>
+<input id="searchInput" placeholder="Find users..." oninput="filterPeople()">
+<div id="people">Loading people...</div>
+</div>
 </section>
 
-<section id="chatSection" class="hidden">
-<div class="panel">
-<button class="secondary" onclick="showTab('friends')">← Back to friends</button>
-<h2 id="chatTitle">Chat</h2>
+<section id="inboxPage" class="page">
+<div class="card"><h2>Messages</h2><div id="chatList">Loading chats...</div></div>
+</section>
+
+<section id="chatPage" class="page">
+<div class="card">
+<button onclick="showPage('inboxPage')">← Back</button>
+<div class="row" style="margin:12px 0">
+<div class="mini-avatar" id="chatAvatar">👤</div>
+<h3 id="chatName">Chat</h3>
+</div>
 <div id="messages"></div>
-<div class="row">
-<input id="messageText" placeholder="Write a message">
-<button onclick="sendMessage()">Send</button>
-</div>
+<input id="messageInput" placeholder="Write a message...">
+<button id="sendBtn">Send</button>
+<p id="chatStatus" class="small"></p>
 </div>
 </section>
+
+<section id="profilePage" class="page">
+<div class="card">
+<div class="profile-top">
+<div class="big-avatar" id="profileAvatar">👤</div>
+<h2 id="profileUsername">Your profile</h2>
+<p id="profileBio" class="small">No bio yet.</p>
+<p id="profileEmail" class="small"></p>
 </div>
-<p id="status"></p>
+<hr style="border-color:#393451">
+<h3>Edit profile</h3>
+<label class="small">Profile picture</label>
+<input type="file" id="photoInput" accept="image/*">
+<label class="small">Username</label>
+<input id="editUsername" placeholder="Your username">
+<label class="small">Bio</label>
+<textarea id="editBio" maxlength="150" placeholder="Write something about yourself..."></textarea>
+<button id="saveProfileBtn">Save profile</button>
+<p id="profileStatus" class="small"></p>
+<button id="logoutBtn" style="background:#473047">Log out</button>
+</div>
+</section>
 </main>
 
-<nav id="nav" class="hidden">
-<button onclick="showTab('home')">Home</button>
-<button onclick="showTab('requests')">Requests</button>
-<button onclick="showTab('friends')">Friends</button>
+<nav id="bottomNav" class="hidden">
+<button class="selected" onclick="showPage('homePage',this)">⌂</button>
+<button onclick="showPage('searchPage',this)">⌕</button>
+<button onclick="showPage('homePage',this)">＋</button>
+<button onclick="showPage('inboxPage',this)">✉</button>
+<button onclick="showPage('profilePage',this)">◉</button>
 </nav>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,collection,doc,setDoc,getDoc,updateDoc,deleteDoc,addDoc,query,where,getDocs,onSnapshot,serverTimestamp,orderBy} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+ getFirestore,doc,setDoc,getDoc,collection,
+ addDoc,query,where,onSnapshot,orderBy,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyBwU_ZEKlbUOdg4qFjt6hl84s_b67kMzxc",
+ apiKey:"AIzaSyBwU_ZEKlbUOdgq4Fjt6hl84s_b67kMzxc",
  authDomain:"indiana-74a07.firebaseapp.com",
  projectId:"indiana-74a07",
  storageBucket:"indiana-74a07.firebasestorage.app",
@@ -104,184 +165,407 @@ const firebaseConfig={
  appId:"1:52518612629:web:efd62a6e59b35d69dc359c"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-let me=null,activeFriend=null,stopMessages=null,stopIncoming=null,stopOutgoing=null,stopFriends=null,stopBlocked=null;
 const $=id=>document.getElementById(id);
-const say=t=>$("status").textContent=t;
-const pairId=(a,b)=>[a,b].sort().join("__");
-const reqId=(a,b)=>a+"__"+b;
-const userRef=id=>doc(db,"users",id);
-const blockedId=(a,b)=>a+"__"+b;
 
-window.signup=async()=>{
- try{
-  const email=$("email").value.trim(),password=$("password").value,username=$("username").value.trim();
-  if(!username) return say("Enter a username first.");
-  const cred=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(userRef(cred.user.uid),{username,email,bio:"",photo:"",isPublic:true,createdAt:serverTimestamp()});
-  say("Account created!");
- }catch(e){say(e.message)}
+let app,auth,db;
+let currentUser=null,currentChat=null;
+let stopMessages=null,stopChats=null,stopPeople=null;
+let userCache={},peopleData=[],myProfile={};
+
+try{
+ app=initializeApp(firebaseConfig);
+ auth=getAuth(app);
+ db=getFirestore(app);
+}catch(e){
+ $("authMessage").textContent="Firebase setup error: "+e.message;
+}
+
+window.showPage=(id,button)=>{
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("selected"));
+ if(button)button.classList.add("selected");
+ if(id==="inboxPage")loadChats();
+ if(id==="searchPage")loadPeople();
+ if(id==="profilePage")renderProfile();
 };
-window.login=async()=>{
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
- catch(e){say(e.message)}
-};
-window.logout=()=>signOut(auth);
-onAuthStateChanged(auth,async user=>{
- me=user;
- $("auth").classList.toggle("hidden",!!user);
- $("app").classList.toggle("hidden",!user);
- $("nav").classList.toggle("hidden",!user);
- if(!user){stopAll();return}
+
+function notice(msg){$("authMessage").textContent=msg;}
+
+$("signupBtn").onclick=async()=>{
+ const btn=$("signupBtn");
+ btn.disabled=true;
  try{
-  const r=userRef(user.uid),s=await getDoc(r);
-  if(!s.exists()) await setDoc(r,{username:user.email.split("@")[0],email:user.email,bio:"",photo:"",isPublic:true});
-  const p=(await getDoc(r)).data();
-  $("myProfile").innerHTML="<b>@"+safe(p.username||"user")+"</b><div class='small'>"+safe(p.bio||"Welcome to INDIANA")+"</div>";
-  startLiveLists();
-  showTab("home");
- }catch(e){say(e.message)}
+  if(!auth)throw new Error("Firebase did not initialize. Check your configuration.");
+  const username=$("username").value.trim();
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  if(!username||!email||password.length<6){
+   notice("Enter username, email and password (minimum 6 characters).");
+   return;
+  }
+
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+
+  await setDoc(doc(db,"users",result.user.uid),{
+   username,email,bio:"",photo:"",createdAt:serverTimestamp()
+  });
+
+  notice("Account created successfully!");
+ }catch(e){
+  notice(e.code==="auth/api-key-not-valid"?
+   "Firebase API key rejected. Check your Firebase Web App configuration.":
+   e.message);
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+$("loginBtn").onclick=async()=>{
+ const btn=$("loginBtn");
+ btn.disabled=true;
+ try{
+  if(!auth)throw new Error("Firebase did not initialize. Check your configuration.");
+  await signInWithEmailAndPassword(
+   auth,
+   $("email").value.trim(),
+   $("password").value
+  );
+ }catch(e){
+  notice(e.code==="auth/api-key-not-valid"?
+   "Firebase API key rejected. Check your Firebase Web App configuration.":
+   e.message);
+ }finally{
+  btn.disabled=false;
+ }
+};
+
+if(auth){
+ onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  if(user){
+   $("bottomNav").classList.remove("hidden");
+   try{
+    const snap=await getDoc(doc(db,"users",user.uid));
+    myProfile=snap.exists()?snap.data():{
+     username:"User",bio:"",photo:""
+    };
+
+    if(!snap.exists()){
+     await setDoc(doc(db,"users",user.uid),{
+      username:"User",
+      email:user.email||"",
+      bio:"",
+      photo:""
+     });
+    }
+
+    renderProfile();
+    $("homeUsername").textContent=myProfile.username||"User";
+    renderSmallAvatar("homeAvatar",myProfile.photo);
+    showPage("homePage");
+    loadPeople();
+    loadChats();
+   }catch(e){
+    notice(e.message);
+   }
+  }else{
+   $("bottomNav").classList.add("hidden");
+   if(stopMessages)stopMessages();
+   if(stopChats)stopChats();
+   if(stopPeople)stopPeople();
+   showPage("authPage");
+  }
+ });
+}
+
+function renderSmallAvatar(id,photo){
+ const el=$(id);
+ el.innerHTML="";
+ if(photo){
+  const img=document.createElement("img");
+  img.src=photo;
+  el.append(img);
+ }else{
+  el.textContent="👤";
+ }
+}
+
+function renderProfile(){
+ $("profileUsername").textContent=myProfile.username||"User";
+ $("profileBio").textContent=myProfile.bio||"No bio yet.";
+ $("profileEmail").textContent=currentUser?.email||"";
+ $("editUsername").value=myProfile.username||"";
+ $("editBio").value=myProfile.bio||"";
+ renderSmallAvatar("profileAvatar",myProfile.photo);
+ renderSmallAvatar("homeAvatar",myProfile.photo);
+}
+
+function loadPeople(){
+ if(!currentUser)return;
+ if(stopPeople)stopPeople();
+
+ stopPeople=onSnapshot(collection(db,"users"),snapshot=>{
+  peopleData=[];
+  userCache={};
+
+  snapshot.forEach(item=>{
+   if(item.id===currentUser.uid)return;
+   const person={id:item.id,...item.data()};
+   peopleData.push(person);
+   userCache[item.id]=person;
+  });
+
+  renderPeople();
+ },e=>$("people").textContent=e.message);
+}
+
+function renderPeople(){
+ const box=$("people");
+ box.innerHTML="";
+ const term=$("searchInput").value.toLowerCase().trim();
+
+ peopleData.filter(p=>
+  (p.username||"").toLowerCase().includes(term)
+ ).forEach(person=>{
+  const row=document.createElement("div");
+  row.className="person";
+
+  const info=document.createElement("div");
+  info.className="person-info";
+
+  const avatar=document.createElement("div");
+  avatar.className="mini-avatar";
+  renderAvatarElement(avatar,person.photo);
+
+  const name=document.createElement("span");
+  name.textContent=person.username||"User";
+
+  info.append(avatar,name);
+
+  const btn=document.createElement("button");
+  btn.textContent="MESSAGE";
+  btn.onclick=()=>openChat(person.id);
+
+  row.append(info,btn);
+  box.append(row);
+ });
+
+ if(!box.children.length)box.textContent="No people found.";
+}
+
+function renderAvatarElement(el,photo){
+ el.innerHTML="";
+ if(photo){
+  const img=document.createElement("img");
+  img.src=photo;
+  el.append(img);
+ }else{
+  el.textContent="👤";
+ }
+}
+
+window.filterPeople=renderPeople;
+
+async function openChat(otherId){
+ try{
+  const members=[currentUser.uid,otherId].sort();
+  const chatId=members.join("_");
+
+  await setDoc(doc(db,"chats",chatId),{
+   members
+  },{merge:true});
+
+  currentChat=chatId;
+
+  let person=userCache[otherId];
+  if(!person){
+   const snap=await getDoc(doc(db,"users",otherId));
+   person=snap.exists()?snap.data():{username:"User"};
+  }
+
+  $("chatName").textContent=person.username||"Chat";
+  renderSmallAvatar("chatAvatar",person.photo);
+  $("chatStatus").textContent="";
+  $("messages").innerHTML="Loading messages...";
+
+  if(stopMessages)stopMessages();
+
+  const q=query(
+   collection(db,"chats",chatId,"messages"),
+   orderBy("createdAt","asc")
+  );
+
+  stopMessages=onSnapshot(q,snapshot=>{
+   const box=$("messages");
+   box.innerHTML="";
+
+   snapshot.forEach(item=>{
+    const m=item.data();
+    const bubble=document.createElement("div");
+    bubble.className="bubble "+
+     (m.senderId===currentUser.uid?"mine":"theirs");
+    bubble.textContent=m.text||"";
+    box.append(bubble);
+   });
+
+   box.scrollTop=box.scrollHeight;
+  },e=>$("chatStatus").textContent=e.message);
+
+  showPage("chatPage");
+ }catch(e){
+  $("chatStatus").textContent=e.message;
+ }
+}
+
+$("sendBtn").onclick=sendMessage;
+$("messageInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
 });
 
-function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function stopAll(){
- [stopMessages,stopIncoming,stopOutgoing,stopFriends,stopBlocked].forEach(f=>{if(f)f()});
- stopMessages=stopIncoming=stopOutgoing=stopFriends=stopBlocked=null;
-}
-function startLiveLists(){
- stopAll();
- stopIncoming=onSnapshot(query(collection(db,"friendRequests"),where("to","==",me.uid),where("status","==","pending")),snap=>{
-  $("incoming").innerHTML="";
-  snap.forEach(d=>{
-   const x=d.data();
-   $("incoming").innerHTML+=`<div class="item">@${safe(x.fromName||"user")} <button onclick="acceptRequest('${d.id}')">Accept</button> <button class="secondary" onclick="rejectRequest('${d.id}')">Reject</button></div>`;
-  });
-  if(snap.empty)$("incoming").textContent="No pending requests.";
- },e=>say(e.message));
- stopOutgoing=onSnapshot(query(collection(db,"friendRequests"),where("from","==",me.uid),where("status","==","pending")),snap=>{
-  $("outgoing").innerHTML="";
-  snap.forEach(d=>$("outgoing").innerHTML+=`<div class="item">Request sent to @${safe(d.data().toName||"user")}</div>`);
-  if(snap.empty)$("outgoing").textContent="No sent requests.";
- },e=>say(e.message));
- stopFriends=onSnapshot(query(collection(db,"friendships"),where("members","array-contains",me.uid)),async snap=>{
-  $("friendList").innerHTML="";
-  for(const d of snap.docs){
-   const other=d.data().members.find(x=>x!==me.uid);
-   if(!other)continue;
-   const u=await getDoc(userRef(other));
-   const name=u.exists()?u.data().username:"Friend";
-   $("friendList").innerHTML+=`<div class="item">@${safe(name)} <button onclick="openChat('${other}','${safe(name)}')">Chat</button> <button class="danger" onclick="blockUser('${other}')">Block</button></div>`;
-  }
-  if(snap.empty)$("friendList").textContent="You haven't added friends yet.";
- },e=>say(e.message));
- stopBlocked=onSnapshot(query(collection(db,"blocks"),where("blockerId","==",me.uid)),async snap=>{
-  $("blockedList").innerHTML="";
-  for(const d of snap.docs){
-   const u=await getDoc(userRef(d.data().blockedId));
-   const name=u.exists()?u.data().username:"Account";
-   $("blockedList").innerHTML+=`<div class="item">@${safe(name)} <button class="secondary" onclick="unblockUser('${d.data().blockedId}')">Unblock</button></div>`;
-  }
-  if(snap.empty)$("blockedList").textContent="No blocked accounts.";
- },e=>say(e.message));
+async function sendMessage(){
+ const text=$("messageInput").value.trim();
+ if(!text||!currentChat||!currentUser)return;
+
+ $("sendBtn").disabled=true;
+ try{
+  await addDoc(
+   collection(db,"chats",currentChat,"messages"),
+   {
+    text,
+    senderId:currentUser.uid,
+    createdAt:serverTimestamp()
+   }
+  );
+  $("messageInput").value="";
+ }catch(e){
+  $("chatStatus").textContent=e.message;
+ }finally{
+  $("sendBtn").disabled=false;
+ }
 }
 
-window.searchUser=async()=>{
+function loadChats(){
+ if(!currentUser)return;
+ if(stopChats)stopChats();
+
+ const q=query(
+  collection(db,"chats"),
+  where("members","array-contains",currentUser.uid)
+ );
+
+ stopChats=onSnapshot(q,async snapshot=>{
+  const box=$("chatList");
+  box.innerHTML="";
+
+  for(const item of snapshot.docs){
+   const otherId=item.data().members.find(
+    id=>id!==currentUser.uid
+   );
+   if(!otherId)continue;
+
+   let person=userCache[otherId];
+   if(!person){
+    const snap=await getDoc(doc(db,"users",otherId));
+    person=snap.exists()?snap.data():{username:"User"};
+    userCache[otherId]=person;
+   }
+
+   const btn=document.createElement("button");
+   btn.style.margin="6px";
+   btn.textContent="👤 "+(person.username||"User");
+   btn.onclick=()=>openChat(otherId);
+   box.append(btn);
+  }
+
+  if(!box.children.length){
+   box.textContent="No conversations yet. Find people using Search.";
+  }
+ },e=>$("chatList").textContent=e.message);
+}
+
+function compressImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+
+  reader.onerror=()=>reject(new Error("Could not read image."));
+
+  reader.onload=()=>{
+   const img=new Image();
+
+   img.onerror=()=>reject(new Error("Invalid image."));
+
+   img.onload=()=>{
+    const canvas=document.createElement("canvas");
+    const max=160;
+    const scale=Math.min(
+     1,max/Math.max(img.width,img.height)
+    );
+
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+
+    const ctx=canvas.getContext("2d");
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+    resolve(canvas.toDataURL("image/jpeg",0.55));
+   };
+
+   img.src=reader.result;
+  };
+
+  reader.readAsDataURL(file);
+ });
+}
+
+$("saveProfileBtn").onclick=async()=>{
+ const btn=$("saveProfileBtn");
+ const status=$("profileStatus");
+
+ btn.disabled=true;
+ status.textContent="Saving...";
+
  try{
-  const name=$("searchName").value.trim();
-  if(!name)return say("Enter a username.");
-  const snap=await getDocs(query(collection(db,"users"),where("username","==",name)));
-  $("searchResults").innerHTML="";
-  if(snap.empty){$("searchResults").textContent="No account found. Check the exact username.";return}
-  snap.forEach(d=>{
-   if(d.id===me.uid)return;
-   const u=d.data();
-   $("searchResults").innerHTML+=`<div class="item">@${safe(u.username)} <button onclick="sendRequest('${d.id}')">Add friend</button></div>`;
-  });
- }catch(e){say(e.message)}
+  const username=$("editUsername").value.trim();
+  const bio=$("editBio").value.trim();
+
+  if(!username)throw new Error("Username cannot be empty.");
+
+  const updates={username,bio};
+  const file=$("photoInput").files[0];
+
+  if(file){
+   if(!file.type.startsWith("image/")){
+    throw new Error("Choose an image file.");
+   }
+
+   updates.photo=await compressImage(file);
+
+   if(updates.photo.length>700000){
+    throw new Error("Image is too large. Choose a smaller photo.");
+   }
+  }
+
+  await setDoc(
+   doc(db,"users",currentUser.uid),
+   updates,
+   {merge:true}
+  );
+
+  myProfile={...myProfile,...updates};
+  $("photoInput").value="";
+  renderProfile();
+  status.textContent="Profile saved!";
+
+ }catch(e){
+  status.textContent=e.message;
+ }finally{
+  btn.disabled=false;
+ }
 };
 
-window.sendRequest=async target=>{
- try{
-  if(target===me.uid)return;
-  const b1=await getDoc(doc(db,"blocks",blockedId(me.uid,target)));
-  const b2=await getDoc(doc(db,"blocks",blockedId(target,me.uid)));
-  if(b1.exists()||b2.exists())return say("A block is active. Friend request unavailable.");
-  const f=await getDoc(doc(db,"friendships",pairId(me.uid,target)));
-  if(f.exists())return say("You are already friends.");
-  const meData=(await getDoc(userRef(me.uid))).data();
-  const toData=(await getDoc(userRef(target))).data();
-  const id=reqId(me.uid,target),old=await getDoc(doc(db,"friendRequests",id));
-  if(old.exists()&&old.data().status==="pending")return say("Request already sent.");
-  await setDoc(doc(db,"friendRequests",id),{from:me.uid,to:target,fromName:meData.username,toName:toData.username,status:"pending",createdAt:serverTimestamp()});
-  say("Friend request sent.");
- }catch(e){say(e.message)}
-};
-
-window.acceptRequest=async id=>{
- try{
-  const r=doc(db,"friendRequests",id),s=await getDoc(r);
-  if(!s.exists()||s.data().to!==me.uid)return say("Request not found.");
-  const x=s.data();
-  await updateDoc(r,{status:"accepted"});
-  await setDoc(doc(db,"friendships",pairId(x.from,x.to)),{members:[x.from,x.to].sort(),createdAt:serverTimestamp()});
-  say("Friend request accepted. You can now chat.");
- }catch(e){say(e.message)}
-};
-window.rejectRequest=async id=>{
- try{await updateDoc(doc(db,"friendRequests",id),{status:"rejected"});say("Request rejected.")}
- catch(e){say(e.message)}
-};
-window.blockUser=async target=>{
- try{
-  await setDoc(doc(db,"blocks",blockedId(me.uid,target)),{blockerId:me.uid,blockedId:target,createdAt:serverTimestamp()});
-  await deleteDoc(doc(db,"friendships",pairId(me.uid,target)));
-  say("Account blocked. Chat access is disabled.");
- }catch(e){say(e.message)}
-};
-window.unblockUser=async target=>{
- try{await deleteDoc(doc(db,"blocks",blockedId(me.uid,target)));say("Account unblocked.")}
- catch(e){say(e.message)}
-};
-
-window.openChat=async(target,name)=>{
- try{
-  const f=await getDoc(doc(db,"friendships",pairId(me.uid,target)));
-  const b1=await getDoc(doc(db,"blocks",blockedId(me.uid,target)));
-  const b2=await getDoc(doc(db,"blocks",blockedId(target,me.uid)));
-  if(!f.exists()||b1.exists()||b2.exists())return say("Chat is available only between friends who haven't blocked each other.");
-  activeFriend=target;
-  const chatId=pairId(me.uid,target);
-  await setDoc(doc(db,"chats",chatId),{members:[me.uid,target].sort(),createdAt:serverTimestamp()},{merge:true});
-  $("chatTitle").textContent="@"+name;
-  showTab("chatSection");
-  if(stopMessages)stopMessages();
-  stopMessages=onSnapshot(query(collection(db,"chats",chatId,"messages"),orderBy("createdAt","asc")),snap=>{
-   $("messages").innerHTML="";
-   snap.forEach(d=>{
-    const x=d.data(),div=document.createElement("div");
-    div.className="msg"+(x.senderId===me.uid?" mine":"");
-    div.textContent=x.text||"";
-    $("messages").appendChild(div);
-   });
-   $("messages").scrollTop=$("messages").scrollHeight;
-  },e=>say(e.message));
- }catch(e){say(e.message)}
-};
-window.sendMessage=async()=>{
- try{
-  const text=$("messageText").value.trim();
-  if(!text||!activeFriend)return;
-  const chatId=pairId(me.uid,activeFriend);
-  await addDoc(collection(db,"chats",chatId,"messages"),{senderId:me.uid,text,createdAt:serverTimestamp()});
-  $("messageText").value="";
- }catch(e){say(e.message)}
-};
-window.showTab=tab=>{
- ["home","requests","friends","chatSection"].forEach(id=>$(id).classList.toggle("hidden",id!==tab));
- if(tab!=="chatSection"&&stopMessages){stopMessages();stopMessages=null}
-};
+$("logoutBtn").onclick=()=>signOut(auth);
 </script>
 </body>
 </html>
